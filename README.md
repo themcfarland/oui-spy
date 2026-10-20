@@ -24,11 +24,11 @@ Chrome, Edge, or Opera on desktop. Plug in the XIAO ESP32-S3 with a USB-C data c
 
 ### [OUI-SPY Unified Blue](https://github.com/colonelpanichacks/oui-spy-unified-blue) ⭐ RECOMMENDED
 
-**All four modes in one firmware — select from a boot menu, reboot, and go.**
+**All seven modes in one firmware — select from a boot menu, reboot, and go.**
 
 **Flash from your browser:** [colonelpanichacks.github.io/oui-spy-unified-blue](https://colonelpanichacks.github.io/oui-spy-unified-blue/)
 
-One flash, four capabilities. The unified build combines Detector, Foxhunter, Flock-You, and Sky Spy into a single firmware with a WiFi-based boot selector. No reflashing needed to switch modes.
+One flash, seven capabilities. The unified build combines Detector, Foxhunter, Flock-You, PCAP, BLE Sniff, Sky Spy, and AXEOFF into a single firmware with a WiFi-based boot selector. No reflashing needed to switch modes.
 
 - **Boot selector** on AP `oui-spy` / `ouispy123` at `192.168.4.1`
 - **Hold BOOT button** 2 seconds to return to the selector from any mode
@@ -45,6 +45,26 @@ Includes all features from the standalone firmwares below, plus GPS wardriving i
 ---
 
 
+### [OUI-SPY Detector](https://github.com/colonelpanichacks/ouispy-detector)
+
+**BLE alert tool — detect specific devices by MAC, OUI, or advertisement signature, with audio and LED feedback**
+
+- Passive BLE scanning — nothing transmitted, just listening
+- **Six signature classes:** OUI prefix, full MAC, BT SIG company ID, 16-bit service UUID, name substring, and composite filters (Meta/Ray-Ban preset fires only on co-located Luxottica CID + Meta UUID, or name match — RPA-safe)
+- **Built-in OUI Database** of known surveillance hardware — RING, AXON, FLOCK SAFETY, DJI, PARROT, SKYDIO, META / RAY-BAN — one-click vendor signatures from the web UI
+- Web config portal on AP `snoopuntothem` / `astheysnoopuntous` at `192.168.4.1`
+- **MQTT / Home Assistant integration** with auto-discovery — detection blips publish straight to your dashboard
+- **Optional NeoPixel LED** — same firmware with or without: breathing pink while scanning, flash sequence on detection (GPIO4)
+- Persistent device history (up to 100 devices, NVS) with custom aliasing
+- **Burn-in mode** — lock configuration and boot straight into scanning for fixed deployments
+- MAC randomization on boot for privacy
+- Also folded into OUI-SPY Unified Blue **Mode 1**
+
+**Use Cases:** Targeted device detection, surveillance-hardware auditing, security sweeps, asset awareness
+
+---
+
+
 ### [OUI-SPY Foxhunter](https://github.com/colonelpanichacks/ouispy-foxhunter)
 
 **Precision proximity tracker for radio direction finding**
@@ -57,6 +77,21 @@ Includes all features from the standalone firmwares below, plus GPS wardriving i
 - Good for foxhunting competitions and asset recovery
 
 **Use Cases:** Radio direction finding, asset tracking, security device location, RF analysis
+
+---
+
+### [AXEOFF](https://github.com/colonelpanichacks/axeoff)
+
+**Headless Axon detector — no WiFi, no portal, no config. Just beeps. Instant, all-passive detection of Axon body cams, Tasers, and Fleet units.**
+
+- **Zero interface by design** — power on, hear four ascending beeps, and it's already scanning; no AP, no web server, nothing to configure
+- **Seven signatures across both radios** — BT SIG company ID `0x034D`, service UUIDs `0xFC81 / 0xFE6B / 0xFE6C`, IEEE OUI `00:25:DF` on BLE and on WiFi probe/beacon
+- **Four sounds are the entire UX** — boot jingle, 8-bit detection arpeggio, lub-dub heartbeat that accelerates as the target closes in, descending pair when it's gone
+- **All passive, all the time** — passive BLE scan (never sends a SCAN_REQ) plus promiscuous listen-only WiFi; randomized MAC on every boot
+- **Flash from your browser:** [colonelpanichacks.github.io/axeoff](https://colonelpanichacks.github.io/axeoff/)
+- Also folded into OUI-SPY Unified Blue **Mode 7**
+
+**Use Cases:** Body-worn camera detection, surveillance transparency, screen-free field sweeps
 
 ---
 
@@ -189,7 +224,7 @@ Enhance your OUI-SPY with custom 3D printed cases and accessories:
 ## Quick Start
 
 1. **Purchase** your OUI-SPY board from [colonelpanic.tech](https://colonelpanic.tech)
-2. **Flash the [Unified Blue](https://github.com/colonelpanichacks/oui-spy-unified-blue) firmware** — one flash, all four modes
+2. **Flash the [Unified Blue](https://github.com/colonelpanichacks/oui-spy-unified-blue) firmware** — one flash, all seven modes
 3. **Power on** and connect to WiFi AP `oui-spy` / password `ouispy123`
 4. **Select your mode** from the web selector at `http://192.168.4.1`
 5. **Device reboots** into your chosen mode — hold BOOT 2s to return to menu anytime
@@ -207,6 +242,7 @@ mode switch you are joining a **different** network, not the selector AP.
 | **Flock-You BLE** | `flockyou` | `flockyou123` | `192.168.4.1` |
 | **Flock-You WiFi** | *none* | — | USB-CDC + Flask dashboard |
 | **Sky Spy** | *none* | — | serial JSON output only |
+| **AXEOFF** | *none* | — | beeps only |
 
 Selector, Detector, and both Flock-You APs are changeable from their web UI
 and persist to NVS. Foxhunter is fixed.
